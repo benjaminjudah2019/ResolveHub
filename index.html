@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ResolveHub</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <strong>◈ ResolveHub</strong><span>Campus support portal</span>
+    </header>
+    <main>
+      <section id="login" class="panel">
+        <h1>Welcome to ResolveHub</h1>
+        <p>Academic demonstration — use fictional information only.</p>
+        <form id="signin">
+          <label>Email<input id="email" type="email" required /></label
+          ><label
+            >Password<input
+              id="password"
+              type="password"
+              minlength="6"
+              required /></label
+          ><button>Sign in</button
+          ><button type="button" id="register">Register student</button>
+        </form>
+        <p>Demo admin: admin@example.com / admin123</p>
+      </section>
+      <section id="app" hidden>
+        <nav>
+          <strong id="identity"></strong><button id="logout">Sign out</button>
+        </nav>
+        <h1>Complaint dashboard</h1>
+        <div id="stats" class="stats"></div>
+        <section id="student" class="panel">
+          <h2>Register a complaint</h2>
+          <form id="complaint">
+            <label>Subject<input id="subject" required maxlength="100" /></label
+            ><label>Department<select id="department"></select></label
+            ><label
+              >Description<textarea
+                id="description"
+                required
+                minlength="10"
+              ></textarea></label
+            ><label
+              >Supporting document (optional, max 500 KB)<input
+                id="attachment"
+                type="file"
+                accept="image/*,.pdf" /></label
+            ><button>Submit complaint</button>
+          </form>
+        </section>
+        <section id="admin" class="panel" hidden>
+          <h2>Department management</h2>
+          <form id="addDepartment">
+            <label>New department<input id="newDepartment" required /></label
+            ><button>Add department</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Complaint records</h2>
+          <div class="filters">
+            <label>Search by ID or subject<input id="search" /></label
+            ><label
+              >Status<select id="filter">
+                <option>All</option>
+                <option>Pending</option>
+                <option>In progress</option>
+                <option>Resolved</option>
+              </select></label
+            >
+          </div>
+          <div id="records"></div>
+        </section>
+        <section class="panel">
+          <h2>Notifications / activity</h2>
+          <div id="notifications"></div>
+        </section>
+      </section>
+      <p id="message" role="status" aria-live="polite"></p>
+    </main>
+    <footer>CSE326 • Internet Programming • Academic prototype</footer>
+  </body>
+</html>
